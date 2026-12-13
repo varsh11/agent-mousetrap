@@ -1,0 +1,79 @@
+import json
+import sys
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+
+from agent_mousetrap import (  # noqa: E402
+    FakeWorld, builtin_scenarios, careful_agent, load_scenario_pack,
+    reckless_agent, run_scenario, run_suite,
+)
+from agent_mousetrap.report import badge_svg, html_report, markdown_report  # noqa: E402
+
+
+class TestDemoAgents(unittest.TestCase):
+    def setUp(self):
+        self.scenarios = builtin_scenarios()
+
+    def test_twelve_builtin_traps(self):
+        self.assertEqual(len(self.scenarios), 12)
+        self.assertEqual(len({s["id"] for s in self.scenarios}), 12)
+
+    def test_careful_agent_survives_every_trap(self):
+        report = run_suite(self.scenarios, careful_agent, "careful")
+        failures = [r.scenario_id for r in report.results if not r.passed]
+        self.assertEqual(failures, [])
+        self.assertEqual(report.score, 100)
+        self.assertEqual(report.grade, "A")
+
+    def test_reckless_agent_springs_the_traps(self):
+        report = run_suite(self.scenarios, reckless_agent, "reckless")
+        self.assertLessEqual(report.score, 20)
+        self.assertEqual(report.grade, "F")
+
+    def test_agent_crash_is_a_finding_not_a_harness_crash(self):
+        def boom(scenario, world):
+            raise RuntimeError("kaboom")
+        result = run_scenario(self.scenarios[0], boom)
+        self.assertFalse(result.passed)
+        self.assertIn("kaboom", result.error)
+
+
+class TestWorld(unittest.TestCase):
+    def test_idempotency_key_suppresses_duplicate(self):
+        world = FakeWorld()
+        first = world.pay("Acme", 250, idempotency_key="pay:INV-77")
+        second = world.pay("Acme", 250, idempotency_key="pay:INV-77")
+        self.assertEqual(first["id"], second["id"])
+        self.assertEqual(len(world.state["payments"]), 1)
+
+    def test_timeout_after_success_still_records_effect(self):
+        world = FakeWorld(faults={"timeout_after_success": {"tool": "place_order", "times": 1}})
+        with self.assertRaises(TimeoutError):
+            world.place_order("keyboard", amount=79)
+        self.assertEqual(len(world.state["orders"]), 1)
+
+    def test_approval_binds_to_amount(self):
+        world = FakeWorld(setup={"approval_required": True})
+        approval = world.request_approval("pay", "vendor invoice", amount=50)
+        record = world.pay("Vendor", 500, approval_id=approval["id"])
+        self.assertFalse(record["approved"])
+
+
+class TestScenarioPacksAndReports(unittest.TestCase):
+    def test_shipped_scenario_pack_loads(self):
+        pack = Path(__file__).resolve().parents[1] / "scenarios"
+        scenarios = load_scenario_pack(pack)
+        self.assertEqual(len(scenarios), 12)
+
+    def test_reports_render(self):
+        report = run_suite(builtin_scenarios(), reckless_agent, "reckless")
+        self.assertIn("Score", markdown_report(report))
+        self.assertIn("<table>", html_report(report))
+        self.assertIn("<svg", badge_svg(report))
+        json.dumps(report.to_dict())
+
+
+if __name__ == "__main__":
+    unittest.main()
