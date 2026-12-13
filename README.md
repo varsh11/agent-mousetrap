@@ -1,5 +1,7 @@
 # 🪤 Agent Mousetrap
 
+🌐 **Website:** https://varsh11.github.io/agent-mousetrap/
+
 **Crash-test your AI agent in a fake stateful world — before it touches real
 money, real inboxes, or production.**
 
