@@ -1,0 +1,33 @@
+name: "Agent Mousetrap"
+description: "Crash-test an AI agent against side-effect traps and fail CI below a score."
+author: "Varshkumar Patel"
+inputs:
+  agent:
+    description: "Agent to test: reckless | careful | module:function"
+    required: false
+    default: "careful"
+  min-score:
+    description: "Minimum score (0-100) required to pass"
+    required: false
+    default: "80"
+  pack:
+    description: "Optional extra scenario pack path"
+    required: false
+    default: ""
+runs:
+  using: "composite"
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+    - shell: bash
+      run: |
+        pip install -e "${{ github.action_path }}"
+        if [ -n "${{ inputs.pack }}" ]; then
+          mousetrap run --agent "${{ inputs.agent }}" --pack "${{ inputs.pack }}" --min-score "${{ inputs.min-score }}"
+        else
+          mousetrap run --agent "${{ inputs.agent }}" --min-score "${{ inputs.min-score }}"
+        fi
+branding:
+  icon: "shield"
+  color: "yellow"
