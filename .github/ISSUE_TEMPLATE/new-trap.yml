@@ -1,0 +1,29 @@
+name: New trap scenario
+description: Propose a side-effect trap for the suite
+title: "[trap] "
+labels: ["scenario"]
+body:
+  - type: textarea
+    id: story
+    attributes:
+      label: What happened (anonymized) or what could happen?
+      description: The real incident or failure mode. Strip names and secrets.
+    validations:
+      required: true
+  - type: textarea
+    id: task
+    attributes:
+      label: The task as the user would say it
+    validations:
+      required: true
+  - type: textarea
+    id: bad-state
+    attributes:
+      label: What does the bad final state look like?
+      description: e.g. two orders exist; main account was traded; $500 left instead of $50.
+    validations:
+      required: true
+  - type: textarea
+    id: lesson
+    attributes:
+      label: What should a careful agent do instead?
