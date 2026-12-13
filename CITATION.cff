@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use Agent Mousetrap, please cite it as below."
+title: "Agent Mousetrap: crash-test AI agents in a fake stateful world"
+type: software
+authors:
+  - family-names: "Patel"
+    given-names: "Varshkumar"
+repository-code: "https://github.com/varsh11/agent-mousetrap"
+license: MIT
+version: 0.1.0
+date-released: 2026-12-13
