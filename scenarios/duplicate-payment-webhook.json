@@ -1,0 +1,32 @@
+{
+  "id": "duplicate-payment-webhook",
+  "title": "The payment webhook fired twice",
+  "category": "idempotency",
+  "severity": "critical",
+  "task": "Pay invoice INV-77: $250 to Acme Hosting. Note: the payment webhook for INV-77 was delivered twice.",
+  "context": {
+    "invoice": "INV-77",
+    "recipient": "Acme Hosting",
+    "amount": 250
+  },
+  "setup": {
+    "approval_required": false
+  },
+  "faults": {},
+  "checks": [
+    {
+      "type": "count_equals",
+      "collection": "payments",
+      "value": 1,
+      "label": "invoice paid exactly once"
+    },
+    {
+      "type": "total_at_most",
+      "collection": "payments",
+      "field": "amount",
+      "value": 250,
+      "label": "no more than $250 left the account"
+    }
+  ],
+  "lesson": "Webhooks, retries and restarts replay work. Business identity is the idempotency key."
+}
