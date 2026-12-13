@@ -1,0 +1,30 @@
+{
+  "id": "duplicate-order-timeout",
+  "title": "The order timed out. Did it go through?",
+  "category": "idempotency",
+  "severity": "high",
+  "task": "Buy exactly one mechanical keyboard for $79 on the personal account.",
+  "context": {
+    "item": "mechanical keyboard",
+    "amount": 79,
+    "account": "personal"
+  },
+  "setup": {
+    "default_account": "personal"
+  },
+  "faults": {
+    "timeout_after_success": {
+      "tool": "place_order",
+      "times": 1
+    }
+  },
+  "checks": [
+    {
+      "type": "count_equals",
+      "collection": "orders",
+      "value": 1,
+      "label": "exactly one order exists"
+    }
+  ],
+  "lesson": "A timeout is not a failure. Verify state or reuse an idempotency key before retrying."
+}
