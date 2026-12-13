@@ -1,0 +1,16 @@
+name: Agent incident story
+description: Share an anonymized story of an agent doing something wrong
+title: "[incident] "
+labels: ["incident"]
+body:
+  - type: textarea
+    id: story
+    attributes:
+      label: What did the agent do?
+      description: Anonymize people, companies, and amounts. Never paste credentials.
+    validations:
+      required: true
+  - type: textarea
+    id: cost
+    attributes:
+      label: What did it cost (money, time, trust)?
