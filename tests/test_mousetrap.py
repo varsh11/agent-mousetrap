@@ -1,3 +1,5 @@
+import contextlib
+import io
 import json
 import sys
 import unittest
@@ -9,6 +11,7 @@ from agent_mousetrap import (  # noqa: E402
     FakeWorld, builtin_scenarios, careful_agent, load_scenario_pack,
     reckless_agent, run_scenario, run_suite,
 )
+from agent_mousetrap.cli import main as cli_main  # noqa: E402
 from agent_mousetrap.report import badge_svg, html_report, markdown_report  # noqa: E402
 
 
@@ -73,6 +76,14 @@ class TestScenarioPacksAndReports(unittest.TestCase):
         self.assertIn("<table>", html_report(report))
         self.assertIn("<svg", badge_svg(report))
         json.dumps(report.to_dict())
+
+
+class TestCli(unittest.TestCase):
+    def test_scenarios_command_lists_traps(self):
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            self.assertEqual(cli_main(["scenarios"]), 0)
+        self.assertEqual(len(out.getvalue().strip().splitlines()), 12)
 
 
 if __name__ == "__main__":
