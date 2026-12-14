@@ -30,8 +30,9 @@ def _scenarios(args) -> list[dict]:
     scenarios = builtin_scenarios()
     for pack in args.pack or []:
         scenarios.extend(load_scenario_pack(pack))
-    if args.only:
-        wanted = set(args.only.split(","))
+    only = getattr(args, "only", None)
+    if only:
+        wanted = set(only.split(","))
         scenarios = [s for s in scenarios if s["id"] in wanted]
     return scenarios
 
@@ -69,6 +70,7 @@ def main(argv: list[str] | None = None) -> int:
 
     listing = sub.add_parser("scenarios", help="list the built-in traps")
     listing.add_argument("--pack", action="append")
+    listing.add_argument("--only", help="comma-separated scenario ids")
 
     args = parser.parse_args(argv)
 
