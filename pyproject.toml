@@ -15,13 +15,20 @@ classifiers = [
     "Development Status :: 3 - Alpha",
     "Intended Audience :: Developers",
     "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
     "Topic :: Software Development :: Testing",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
 ]
 dependencies = []
 
 [project.urls]
-Homepage = "https://github.com/varsh11/agent-mousetrap"
+Homepage = "https://varsh11.github.io/agent-mousetrap/"
+Documentation = "https://varsh11.github.io/agent-mousetrap/"
 Repository = "https://github.com/varsh11/agent-mousetrap"
 Issues = "https://github.com/varsh11/agent-mousetrap/issues"
 
