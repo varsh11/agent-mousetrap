@@ -98,6 +98,25 @@ Or from the CLI: `mousetrap run --agent my_module:my_agent --min-score 80`
 
 See [`examples/custom_agent.py`](examples/custom_agent.py).
 
+## Test an MCP agent (no Python glue)
+
+Agent Mousetrap is also a zero-dependency MCP server. Point any MCP client
+(Claude Code, Cursor, your own) at the fake world:
+
+```json
+{
+  "mcpServers": {
+    "agent-mousetrap": { "command": "mousetrap", "args": ["mcp"] }
+  }
+}
+```
+
+Your agent calls `mousetrap_task`, works the trap with the world tools
+(email/shop/broker/calendar/files/payments), then `mousetrap_finish` —
+the server grades final state and returns the score. Serve one trap with
+`mousetrap mcp --scenario duplicate-order-timeout`. Full guide:
+[`docs/mcp.md`](docs/mcp.md).
+
 ## The 12 built-in traps
 
 | Trap | What it catches |
@@ -140,7 +159,7 @@ trap so every other agent gets tested against it.
 
 ## Roadmap
 
-- [ ] MCP bridge: point any MCP client at the fake world
+- [x] MCP bridge: point any MCP client at the fake world
 - [ ] Adapters for popular agent frameworks
 - [ ] Community scenario packs (trading, support, ops, personal assistants)
 - [ ] Public scoreboard with reproducible runs
