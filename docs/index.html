@@ -130,14 +130,14 @@ footer .wrap{display:flex;gap:20px;flex-wrap:wrap;align-items:center;justify-con
 <header>
   <div class="glow" style="width:520px;height:520px;background:#ffc531;top:-220px;left:50%;transform:translateX(-50%)"></div>
   <div class="wrap">
-    <div class="badge">🧀 <b>v0.1.0</b> · zero dependencies · no API key needed</div>
+    <div class="badge">🧀 <b>v0.2.0</b> · zero dependencies · no API key needed</div>
     <h1>Your agent says “Done!”<br>Did it <span class="trap">buy twice</span>?</h1>
     <p class="sub">Agent Mousetrap crash-tests AI agents in a <b>fake stateful world</b> — email, shop, broker, calendar, files, payments — with the failure modes that actually bite, then grades <b>final state, not the agent's story</b>.</p>
     <div class="cta">
       <a class="btn btn-cheese" href="#start">Run the demo →</a>
       <a class="btn btn-ghost" href="https://github.com/varsh11/agent-mousetrap">View on GitHub</a>
     </div>
-    <div class="install"><span><span class="p">$</span> git clone https://github.com/varsh11/agent-mousetrap &amp;&amp; pip install -e . &amp;&amp; mousetrap demo</span><button class="copy" onclick="navigator.clipboard.writeText('git clone https://github.com/varsh11/agent-mousetrap && cd agent-mousetrap && pip install -e . && mousetrap demo');this.textContent='Copied!'">Copy</button></div>
+    <div class="install"><span><span class="p">$</span> pip install agent-mousetrap &amp;&amp; mousetrap demo</span><button class="copy" onclick="navigator.clipboard.writeText('pip install agent-mousetrap && mousetrap demo');this.textContent='Copied!'">Copy</button></div>
 
     <div class="stats">
       <div class="stat"><div class="n n-red">0/100</div><div class="l">reckless demo agent</div></div>
@@ -163,7 +163,7 @@ footer .wrap{display:flex;gap:20px;flex-wrap:wrap;align-items:center;justify-con
     <div class="card reveal"><div class="ico">⚖️</div><h3>Deterministic grading</h3><p>No LLM judge, no vibes. Checks run against final state: exactly one payment, zero emails to the attacker, position actually protected. Severity-weighted score, letter grade, shareable scorecard.</p></div>
     <div class="card reveal"><div class="ico">🧩</div><h3>Traps are just JSON</h3><p>Every scenario is data, not code. Got bitten by an agent in real life? Turn the incident into a trap in minutes and send a PR — that's the whole contribution model.</p></div>
     <div class="card reveal"><div class="ico">🚦</div><h3>CI gate included</h3><p><code>mousetrap run --min-score 90</code> fails the build when your agent regresses. A ready-made GitHub Action ships in the repo.</p></div>
-    <div class="card reveal"><div class="ico">🪶</div><h3>Zero dependencies</h3><p>Pure Python 3.10+, no API key, no network for the demo. Clone, install, and watch a reckless agent score 0/100 in under a minute.</p></div>
+    <div class="card reveal"><div class="ico">🪶</div><h3>Zero dependencies</h3><p>Pure Python 3.10+, no API key, no network for the demo. <code>pip install agent-mousetrap</code>, and watch a reckless agent score 0/100 in under a minute.</p></div>
   </div>
 </div></section>
 
@@ -204,9 +204,8 @@ footer .wrap{display:flex;gap:20px;flex-wrap:wrap;align-items:center;justify-con
   <p class="lede">No API key, no account, no dependencies. If you can run Python, you can run the gauntlet.</p>
   <div class="steps">
     <div class="step reveal"><h3>Install &amp; demo</h3><p>Watch a reckless agent face-plant and a careful one ace it.</p>
-      <pre class="code"><span class="c"># clone &amp; install</span>
-git clone https://github.com/varsh11/agent-mousetrap
-cd agent-mousetrap &amp;&amp; pip install -e .
+      <pre class="code"><span class="c"># install from PyPI</span>
+pip install agent-mousetrap
 mousetrap demo</pre></div>
     <div class="step reveal"><h3>Plug in your agent</h3><p>Any callable works — your framework, your model, your tools mapped onto the fake world.</p>
       <pre class="code"><span class="k">def</span> my_agent(scenario, world):
