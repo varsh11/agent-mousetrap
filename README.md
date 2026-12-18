@@ -10,6 +10,8 @@ Agent Mousetrap checks what actually happened: how many orders exist, which
 account was traded, whether the stop is really live, and who actually got
 the email. It grades **final state, not the agent's story**.
 
+![Agent Mousetrap demo: reckless agent scores 0/100, careful agent scores 100/100](assets/demo.gif)
+
 ```console
 $ mousetrap demo
 
