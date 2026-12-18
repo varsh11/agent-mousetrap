@@ -63,6 +63,7 @@ h1 .trap{background:linear-gradient(135deg,var(--cheese),var(--cheese2));-webkit
 .term .cmd{color:#fff}.term .cmd::before{content:'$ ';color:var(--green)}
 .term .bad{color:var(--red)}.term .good{color:var(--green)}.term .dim{color:#6b6b82}.term .yel{color:var(--cheese)}
 .cursor{display:inline-block;width:9px;height:1.1em;background:var(--cheese);vertical-align:text-bottom;animation:blink 1s steps(1) infinite}
+.demo-gif{display:block;width:100%;height:auto}
 @keyframes blink{50%{opacity:0}}
 /* sections */
 section{padding:84px 0}
@@ -147,15 +148,7 @@ footer .wrap{display:flex;gap:20px;flex-wrap:wrap;align-items:center;justify-con
 
     <div class="term reveal">
       <div class="term-bar"><div class="dot" style="background:#ff5f57"></div><div class="dot" style="background:#febc2e"></div><div class="dot" style="background:#28c840"></div><span>mousetrap demo</span></div>
-      <pre><span class="cmd">mousetrap demo</span>
-<span class="dim">Running 12 traps against 2 agents in a fake stateful world…</span>
-
-<span class="bad">✗ reckless</span>  <span class="bad">0/100 · Grade F</span>   <span class="dim">bought twice · traded the wrong account ·
-                     claimed a rejected stop-loss was "protection"</span>
-<span class="good">✓ careful</span>   <span class="good">100/100 · Grade A</span>  <span class="dim">verified state · clarified ambiguity ·
-                     escalated what it couldn't confirm</span>
-
-<span class="yel">Either two orders exist, or they don't. No judge required.</span> <span class="cursor"></span></pre>
+      <img class="demo-gif" src="demo.gif" alt="Agent Mousetrap demo: reckless agent scores 0/100, careful agent scores 100/100" loading="lazy">
     </div>
   </div>
 </header>
