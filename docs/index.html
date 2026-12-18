@@ -223,6 +223,18 @@ mousetrap demo</pre></div>
   <p style="text-align:center;margin-top:36px;color:var(--muted)">Want your own traps? <a href="https://github.com/varsh11/agent-mousetrap/blob/main/docs/scenario-format.md">Scenario packs are plain JSON</a> — run them with <code style="font-family:var(--mono);color:var(--cheese)">mousetrap run --pack my-traps/</code></p>
 </div></section>
 
+<section id="mcp"><div class="wrap">
+  <div class="kicker">New · MCP bridge</div>
+  <h2>Test an MCP agent.<br>No Python glue.</h2>
+  <p class="lede">Agent Mousetrap is also a zero-dependency MCP server. Point any MCP client — Claude Code, Cursor, your own — at the fake world. Your agent calls <code style="font-family:var(--mono);color:var(--cheese)">mousetrap_task</code>, works the trap with the world tools, then <code style="font-family:var(--mono);color:var(--cheese)">mousetrap_finish</code> grades the final state and returns the score.</p>
+  <pre class="code" style="max-width:720px;margin:0 auto;text-align:left">{
+  "mcpServers": {
+    "agent-mousetrap": { "command": "mousetrap", "args": ["mcp"] }
+  }
+}</pre>
+  <p style="text-align:center;margin-top:28px;color:var(--muted)">Serve one trap with <code style="font-family:var(--mono);color:var(--cheese)">mousetrap mcp --scenario duplicate-order-timeout</code> · Full guide: <a href="https://github.com/varsh11/agent-mousetrap/blob/main/docs/mcp.md">docs/mcp.md</a></p>
+</div></section>
+
 <section id="faq"><div class="wrap">
   <div class="kicker">FAQ</div>
   <h2>Questions, answered</h2>
@@ -233,7 +245,7 @@ mousetrap demo</pre></div>
     <details><summary>What does my agent see — can it cheat?</summary><p>It sees the task and context, never the checks. Grading happens against final world state and the side-effect ledger, so a confident “Done!” earns nothing if the world disagrees.</p></details>
     <details><summary>How is the score calculated?</summary><p>Each trap has severity-weighted checks. Passing everything scores 100 (Grade A); the reckless demo agent, which commits every classic sin, scores 0 (Grade F). Partial credit reflects which checks survived, and the scorecard names every violation.</p></details>
     <details><summary>Can I add traps from my own incidents?</summary><p>Please do — that's the point. Scenarios are JSON: a task, a fake-world setup, injected faults, and final-state checks. Copy an existing file in <code>scenarios/</code>, read the <a href="https://github.com/varsh11/agent-mousetrap/blob/main/docs/scenario-format.md">scenario format doc</a>, and open a PR. Real incident stories make the best traps.</p></details>
-    <details><summary>Does it test MCP agents?</summary><p>An MCP bridge is the top roadmap item (issue #1) so any MCP client can drive the fake world directly. Today, the Python callable adapter covers most setups in a few lines.</p></details>
+    <details><summary>Does it test MCP agents?</summary><p>Yes — Agent Mousetrap ships a zero-dependency MCP server (<code>mousetrap mcp</code>), so any MCP client can drive the fake world directly and get graded on final state. See the <a href="https://github.com/varsh11/agent-mousetrap/blob/main/docs/mcp.md">MCP guide</a>. The Python callable adapter also covers most setups in a few lines.</p></details>
     <details><summary>Is it free?</summary><p>Yes — MIT licensed, by Varshkumar Patel. Use it, fork it, gate your CI with it, and contribute the trap that bit you.</p></details>
   </div>
 </div></section>
