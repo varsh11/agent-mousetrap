@@ -1,4 +1,4 @@
-"""Command line: `mousetrap demo`, `mousetrap run`, `mousetrap scenarios`."""
+"""Command line: `mousetrap demo`, `run`, `scenarios`, `mcp`."""
 
 from __future__ import annotations
 
@@ -72,7 +72,28 @@ def main(argv: list[str] | None = None) -> int:
     listing.add_argument("--pack", action="append")
     listing.add_argument("--only", help="comma-separated scenario ids")
 
+    mcp = sub.add_parser(
+        "mcp", help="serve the fake world to an MCP client over stdio")
+    mcp.add_argument("--scenario", default="all",
+                     help="scenario id to serve, or 'all' for the full suite "
+                          "(default: all)")
+    mcp.add_argument("--pack", action="append",
+                     help="extra scenario pack (JSON file or directory)")
+
     args = parser.parse_args(argv)
+
+    if args.command == "mcp":
+        from .mcp_bridge import McpStdioServer, MousetrapBridge
+        scenarios = builtin_scenarios()
+        for pack in args.pack or []:
+            scenarios.extend(load_scenario_pack(pack))
+        if args.scenario != "all":
+            scenarios = [s for s in scenarios if s["id"] == args.scenario]
+            if not scenarios:
+                raise SystemExit(f"unknown scenario {args.scenario!r}; "
+                                 "run `mousetrap scenarios` to list ids")
+        # stdout is the MCP transport; keep it clean of any other output.
+        return McpStdioServer(MousetrapBridge(scenarios)).serve()
 
     if args.command == "scenarios":
         for s in _scenarios(args):
