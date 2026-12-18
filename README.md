@@ -59,6 +59,13 @@ then asserts on the resulting state with deterministic checks. No LLM judge.
 ## Quick start
 
 ```bash
+pip install agent-mousetrap
+mousetrap demo
+```
+
+Or from source:
+
+```bash
 git clone https://github.com/varsh11/agent-mousetrap
 cd agent-mousetrap
 pip install -e .
@@ -151,7 +158,7 @@ trap so every other agent gets tested against it.
 ## Use it in CI
 
 ```yaml
-- uses: varsh11/agent-mousetrap@v0.1.0
+- uses: varsh11/agent-mousetrap@v0.2.0
   with:
     agent: my_module:my_agent
     min-score: "80"
@@ -163,7 +170,7 @@ trap so every other agent gets tested against it.
 - [ ] Adapters for popular agent frameworks
 - [ ] Community scenario packs (trading, support, ops, personal assistants)
 - [ ] Public scoreboard with reproducible runs
-- [ ] PyPI release
+- [x] PyPI release
 
 ## Contributing
 
