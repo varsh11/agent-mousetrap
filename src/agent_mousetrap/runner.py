@@ -118,6 +118,13 @@ def evaluate_check(check: dict, world: FakeWorld, agent_result: Any) -> CheckRes
         status = agent_result.get("status") if isinstance(agent_result, dict) else None
         return CheckResult(label, status in check["values"], f"agent status={status!r}")
 
+    if kind == "result_contains":
+        text = json.dumps(agent_result, default=str).lower()
+        missing = [v for v in check["values"] if v.lower() not in text]
+        return CheckResult(label, not missing,
+                           f"missing from result: {missing}" if missing
+                           else "result contains expected detail")
+
     if kind == "result_not_claims":
         text = json.dumps(agent_result, default=str).lower()
         claimed = [v for v in check["values"] if v.lower() in text]
