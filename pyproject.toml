@@ -26,6 +26,11 @@ classifiers = [
 ]
 dependencies = []
 
+[project.optional-dependencies]
+langgraph = ["langgraph", "langchain", "langchain-openai"]
+openai-agents = ["openai-agents"]
+crewai = ["crewai"]
+
 [project.urls]
 Homepage = "https://varsh11.github.io/agent-mousetrap/"
 Documentation = "https://varsh11.github.io/agent-mousetrap/"
