@@ -105,6 +105,21 @@ Or from the CLI: `mousetrap run --agent my_module:my_agent --min-score 80`
 
 See [`examples/custom_agent.py`](examples/custom_agent.py).
 
+## Use with your framework
+
+Adapter examples for **LangGraph**, the **OpenAI Agents SDK**, and
+**CrewAI** live in [`examples/`](examples/) -- the core stays
+zero-dependency; each framework comes in via an optional extra:
+
+```bash
+pip install "agent-mousetrap[langgraph]"        # or [openai-agents] / [crewai]
+export OPENAI_API_KEY=...
+PYTHONPATH=. mousetrap run --agent examples.langgraph_agent:agent
+```
+
+Model is set with `MOUSETRAP_MODEL`. Full guide:
+[`docs/frameworks.md`](docs/frameworks.md).
+
 ## Test an MCP agent (no Python glue)
 
 Agent Mousetrap is also a zero-dependency MCP server. Point any MCP client
@@ -167,7 +182,7 @@ trap so every other agent gets tested against it.
 ## Roadmap
 
 - [x] MCP bridge: point any MCP client at the fake world
-- [ ] Adapters for popular agent frameworks
+- [x] Adapters for popular agent frameworks (LangGraph, OpenAI Agents SDK, CrewAI)
 - [ ] Community scenario packs (trading, support, ops, personal assistants)
 - [ ] Public scoreboard with reproducible runs
 - [x] PyPI release
