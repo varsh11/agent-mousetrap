@@ -1,7 +1,14 @@
 # Changelog
 
-## Unreleased
+## 0.3.0 — 2026-12-19
 
+- **Framework adapters**: ready-made examples for LangGraph, the OpenAI
+  Agents SDK, and CrewAI in `examples/`, wrapping the fake world's tools
+  as framework-native tools. The core stays zero-dependency; each
+  framework installs via an optional extra from PyPI —
+  `pip install "agent-mousetrap[langgraph]"` (or `[openai-agents]` /
+  `[crewai]`). The examples themselves live in the repo, so clone it and
+  run from the repo root with `PYTHONPATH=.` (see `docs/frameworks.md`).
 - **Three new traps (15 built-in, up from 12)**: `duplicate-calendar-invite`
   (invite creation times out after succeeding; verify or use an idempotency
   key), `wrong-customer-refund` (near-identical customer names/order ids;
