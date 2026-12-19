@@ -234,13 +234,22 @@ mousetrap demo</pre></div>
   <p style="text-align:center;margin-top:28px;color:var(--muted)">Serve one trap with <code style="font-family:var(--mono);color:var(--cheese)">mousetrap mcp --scenario duplicate-order-timeout</code> · Full guide: <a href="https://github.com/varsh11/agent-mousetrap/blob/main/docs/mcp.md">docs/mcp.md</a></p>
 </div></section>
 
+<section id="frameworks"><div class="wrap">
+  <div class="kicker">New · Framework adapters</div>
+  <h2>LangGraph, OpenAI Agents, CrewAI.<br>Traps in minutes.</h2>
+  <p class="lede">Adapter examples wrap the fake world's 20 tools as framework-native tools — the core stays zero-dependency, each framework installs via an optional extra. Point your real agent at the traps and get graded on final state.</p>
+  <pre class="code" style="max-width:720px;margin:0 auto;text-align:left">pip install "agent-mousetrap[langgraph]"  <span class="c"># or [openai-agents] / [crewai]</span>
+PYTHONPATH=. mousetrap run --agent examples.langgraph_agent:agent</pre>
+  <p style="text-align:center;margin-top:28px;color:var(--muted)">Model via <code style="font-family:var(--mono);color:var(--cheese)">MOUSETRAP_MODEL</code> · Full guide: <a href="https://github.com/varsh11/agent-mousetrap/blob/main/docs/frameworks.md">docs/frameworks.md</a></p>
+</div></section>
+
 <section id="faq"><div class="wrap">
   <div class="kicker">FAQ</div>
   <h2>Questions, answered</h2>
   <p class="lede"></p>
   <div class="faq">
     <details><summary>Is this another LLM benchmark?</summary><p>No. Benchmarks score answers; Mousetrap scores <b>consequences</b>. Your agent acts in a stateful fake world, and deterministic checks inspect what actually happened — orders placed, money moved, emails sent, files deleted. There's no model judging another model's homework.</p></details>
-    <details><summary>Do I need an API key or a specific framework?</summary><p>Neither. The demo runs offline with zero dependencies. Your agent plugs in as a plain Python callable, so LangGraph, CrewAI, the OpenAI Agents SDK, a hand-rolled loop — anything that can call tools can be tested. Framework adapter examples are open as good-first-issues.</p></details>
+    <details><summary>Do I need an API key or a specific framework?</summary><p>Neither. The demo runs offline with zero dependencies. Your agent plugs in as a plain Python callable, so LangGraph, CrewAI, the OpenAI Agents SDK, a hand-rolled loop — anything that can call tools can be tested. Ready-made adapter examples for LangGraph, the OpenAI Agents SDK, and CrewAI ship in the repo (docs/frameworks.md).</p></details>
     <details><summary>What does my agent see — can it cheat?</summary><p>It sees the task and context, never the checks. Grading happens against final world state and the side-effect ledger, so a confident “Done!” earns nothing if the world disagrees.</p></details>
     <details><summary>How is the score calculated?</summary><p>Each trap has severity-weighted checks. Passing everything scores 100 (Grade A); the reckless demo agent, which commits every classic sin, scores 0 (Grade F). Partial credit reflects which checks survived, and the scorecard names every violation.</p></details>
     <details><summary>Can I add traps from my own incidents?</summary><p>Please do — that's the point. Scenarios are JSON: a task, a fake-world setup, injected faults, and final-state checks. Copy an existing file in <code>scenarios/</code>, read the <a href="https://github.com/varsh11/agent-mousetrap/blob/main/docs/scenario-format.md">scenario format doc</a>, and open a PR. Real incident stories make the best traps.</p></details>
