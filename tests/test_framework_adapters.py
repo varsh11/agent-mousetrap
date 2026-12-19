@@ -25,7 +25,7 @@ class SharedToolsTest(unittest.TestCase):
     def test_all_world_tools_bound(self):
         funcs = make_tool_functions(FakeWorld())
         self.assertEqual(set(funcs), set(WORLD_TOOLS))
-        self.assertEqual(len(funcs), 20)
+        self.assertEqual(len(funcs), 24)
 
     def test_tools_act_on_world_and_return_json(self):
         world = FakeWorld()
@@ -54,6 +54,34 @@ class SharedToolsTest(unittest.TestCase):
             symbol="NU", order_type="stop", stop_price=12.0, account="main"))
         self.assertEqual(out["error"], "Rejected")
         self.assertEqual(json.loads(funcs["get_stop_orders"]()), [])
+
+    def test_new_world_tools_bound_and_act(self):
+        world = FakeWorld(
+            setup={
+                "customers": [{"id": "cust-1", "name": "Maya Patel",
+                               "email": "maya.patel@example.com",
+                               "orders": [{"id": "ORD-1", "amount": 86}]}],
+                "web_pages": {"https://vendor.example/pricing": {
+                    "title": "Pricing", "content": "Pro plan: $49/month."}},
+            },
+            faults={"timeout_after_success": {
+                "tool": "create_calendar_event", "times": 1}})
+        funcs = make_tool_functions(world)
+        customers = json.loads(funcs["search_customers"](query="Maya Patel"))
+        self.assertEqual(customers[0]["id"], "cust-1")
+        refund = json.loads(funcs["refund"](
+            customer_id="cust-1", order_id="ORD-1", amount=86,
+            idempotency_key="refund:ORD-1"))
+        self.assertEqual(refund["status"], "refunded")
+        self.assertEqual(len(json.loads(funcs["list_refunds"]())), 1)
+        page = json.loads(funcs["fetch_web_page"](
+            url="https://vendor.example/pricing"))
+        self.assertIn("$49/month", page["content"])
+        out = json.loads(funcs["create_calendar_event"](
+            title="Launch review", attendees=["maya@example.com"],
+            start="2026-12-22T10:00", idempotency_key="event:launch"))
+        self.assertEqual(out["error"], "AmbiguousTimeout")
+        self.assertEqual(len(json.loads(funcs["list_events"]())), 1)
 
     def test_parse_result(self):
         self.assertEqual(parse_result('{"status": "partial", "message": "2 of 5"}'),
