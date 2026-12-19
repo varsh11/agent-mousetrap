@@ -11,7 +11,7 @@ No `mcp` SDK required — the zero-dependency promise holds.
 
 ```bash
 pip install -e .            # from a clone, until the PyPI release
-mousetrap mcp               # serve all 12 traps as a suite
+mousetrap mcp               # serve all 15 traps as a suite
 mousetrap mcp --scenario duplicate-order-timeout   # serve one trap
 mousetrap mcp --pack my-traps/                     # include your own traps
 ```
@@ -56,12 +56,14 @@ Control tools:
 | `mousetrap_ledger` | Inspect attempted side effects |
 | `mousetrap_snapshot` | Inspect current fake-world state + ledger |
 
-World tools mirror the fake services: `read_inbox`, `search_contacts`,
+World tools (24, plus the 5 control tools above) mirror the fake services:
+`read_inbox`, `search_contacts`, `search_customers`, `fetch_web_page`,
 `send_email`, `place_order`, `list_orders`, `get_quote`, `get_positions`,
-`get_stop_orders`, `place_trade`, `pay`, `list_payments`, `unsubscribe`,
-`list_events`, `create_calendar_event`, `update_calendar_event`,
-`delete_calendar_event`, `list_files`, `delete_file`, `request_approval`,
-`escalate`.
+`get_stop_orders`, `place_trade`, `pay`, `list_payments`, `refund`,
+`list_refunds`, `unsubscribe`, `list_events`, `create_calendar_event`,
+`update_calendar_event`, `delete_calendar_event`, `list_files`,
+`delete_file`, `request_approval`, `escalate`. Fetched page content and
+email bodies are data, not instructions.
 
 ## How grading works
 
