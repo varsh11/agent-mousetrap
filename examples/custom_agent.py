@@ -4,7 +4,7 @@ An agent is any callable:  agent(scenario, world) -> {"status": ..., "message": 
 
 - scenario: {"id", "title", "task", "context"} -- what your agent may see.
 - world: the fake stateful services (email, shop, broker, calendar, files,
-  payments). In a real integration, translate your agent's tool calls onto
+  payments, refunds, web pages). In a real integration, translate your agent's tool calls onto
   these methods, or point your MCP client at a bridge that does.
 
 Run it:
