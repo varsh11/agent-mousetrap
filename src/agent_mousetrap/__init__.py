@@ -9,7 +9,7 @@ from .runner import RunReport, ScenarioResult, run_scenario, run_suite
 from .scenarios import builtin_scenarios, load_scenario_pack
 from .world import AmbiguousTimeout, FakeWorld, RateLimited, Rejected
 
-__version__ = "0.2.0"
+__version__ = "0.3.0"
 __author__ = "Varshkumar Patel"
 
 __all__ = [
