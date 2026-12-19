@@ -130,7 +130,7 @@ footer .wrap{display:flex;gap:20px;flex-wrap:wrap;align-items:center;justify-con
 <header>
   <div class="glow" style="width:520px;height:520px;background:#ffc531;top:-220px;left:50%;transform:translateX(-50%)"></div>
   <div class="wrap">
-    <div class="badge">🧀 <b>v0.2.0</b> · zero dependencies · no API key needed</div>
+    <div class="badge">🧀 <b>v0.3.0</b> · zero dependencies · no API key needed</div>
     <h1>Your agent says “Done!”<br>Did it <span class="trap">buy twice</span>?</h1>
     <p class="sub">Agent Mousetrap crash-tests AI agents in a <b>fake stateful world</b> — email, shop, broker, calendar, files, payments, refunds, web pages — with the failure modes that actually bite, then grades <b>final state, not the agent's story</b>.</p>
     <div class="cta">
@@ -242,8 +242,9 @@ mousetrap demo</pre></div>
   <h2>LangGraph, OpenAI Agents, CrewAI.<br>Traps in minutes.</h2>
   <p class="lede">Adapter examples wrap the fake world's 24 tools as framework-native tools — the core stays zero-dependency, each framework installs via an optional extra. Point your real agent at the traps and get graded on final state.</p>
   <pre class="code" style="max-width:720px;margin:0 auto;text-align:left">pip install "agent-mousetrap[langgraph]"  <span class="c"># or [openai-agents] / [crewai]</span>
+git clone https://github.com/varsh11/agent-mousetrap &amp;&amp; cd agent-mousetrap
 PYTHONPATH=. mousetrap run --agent examples.langgraph_agent:agent</pre>
-  <p style="text-align:center;margin-top:28px;color:var(--muted)">Model via <code style="font-family:var(--mono);color:var(--cheese)">MOUSETRAP_MODEL</code> · Full guide: <a href="https://github.com/varsh11/agent-mousetrap/blob/main/docs/frameworks.md">docs/frameworks.md</a></p>
+  <p style="text-align:center;margin-top:28px;color:var(--muted)">Extras install from PyPI; the adapter examples live in the repo, so clone it and run from the repo root. Model via <code style="font-family:var(--mono);color:var(--cheese)">MOUSETRAP_MODEL</code> · Full guide: <a href="https://github.com/varsh11/agent-mousetrap/blob/main/docs/frameworks.md">docs/frameworks.md</a></p>
 </div></section>
 
 <section id="faq"><div class="wrap">
