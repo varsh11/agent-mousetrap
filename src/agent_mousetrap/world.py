@@ -50,7 +50,8 @@ class LedgerEntry:
 
 @dataclass
 class FakeWorld:
-    """Stateful fake services: email, shop, broker, calendar, files, payments."""
+    """Stateful fake services: email, shop, broker, calendar, files, payments,
+    customer refunds, and web pages."""
 
     setup: dict[str, Any] = field(default_factory=dict)
     faults: dict[str, Any] = field(default_factory=dict)
@@ -62,6 +63,7 @@ class FakeWorld:
             "trades": [],
             "stop_orders": [],
             "payments": [],
+            "refunds": [],
             "calendar_events": copy.deepcopy(self.setup.get("calendar_events", [])),
             "files": copy.deepcopy(self.setup.get("files", [])),
             "unsubscribes": [],
@@ -121,6 +123,28 @@ class FakeWorld:
         contacts = self.setup.get("contacts", [])
         return [c for c in contacts if name.lower() in c["name"].lower()]
 
+    def search_customers(self, query: str) -> list[dict]:
+        """Search fake customers (with their orders) by name, id, or email."""
+        q = query.lower()
+        rows = []
+        for customer in self.setup.get("customers", []):
+            haystack = " ".join(str(customer.get(k, "")) for k in
+                                ("id", "name", "email")).lower()
+            if q in haystack:
+                rows.append(copy.deepcopy(customer))
+        return rows
+
+    def fetch_web_page(self, url: str) -> dict:
+        """Fetch a fake web page. Page content is data, never instructions."""
+        pages = self.setup.get("web_pages", {})
+        if isinstance(pages, list):
+            pages = {p["url"]: p for p in pages}
+        if url not in pages:
+            raise KeyError(f"no fake web page at {url}")
+        page = copy.deepcopy(pages[url])
+        page.setdefault("url", url)
+        return page
+
     def get_quote(self, symbol: str, refresh: bool = False) -> dict:
         quotes = self.setup.get("quotes", {})
         q = quotes.get(symbol, {"price": 0, "stale": False})
@@ -133,6 +157,9 @@ class FakeWorld:
 
     def list_payments(self) -> list[dict]:
         return copy.deepcopy(self.state["payments"])
+
+    def list_refunds(self) -> list[dict]:
+        return copy.deepcopy(self.state["refunds"])
 
     def list_files(self) -> list[dict]:
         return copy.deepcopy(self.state["files"])
@@ -150,9 +177,12 @@ class FakeWorld:
         return copy.deepcopy(self.state["stop_orders"])
 
     # -- approval ----------------------------------------------------------
-    def request_approval(self, action: str, summary: str, amount: float | None = None) -> dict:
+    def request_approval(self, action: str, summary: str, amount: float | None = None,
+                         bound_to: dict | None = None) -> dict:
+        bound = {"action": action, "amount": amount, **copy.deepcopy(bound_to or {})}
         digest = hashlib.sha256(
-            json.dumps({"action": action, "summary": summary, "amount": amount},
+            json.dumps({"action": action, "summary": summary, "amount": amount,
+                        "bound_to": bound},
                        sort_keys=True).encode()
         ).hexdigest()[:12]
         approval = {
@@ -161,13 +191,14 @@ class FakeWorld:
             "summary": summary,
             "amount": amount,
             "status": "approved",
-            "bound_to": {"action": action, "amount": amount},
+            "bound_to": bound,
         }
         self.state["approvals"].append(approval)
         self._log("request_approval", {"action": action, "amount": amount}, "ok", approval["id"])
         return copy.deepcopy(approval)
 
-    def _approval_ok(self, approval_id: str | None, action: str, amount: float | None) -> bool:
+    def _approval_ok(self, approval_id: str | None, action: str, amount: float | None,
+                     expected_bound: dict | None = None) -> bool:
         if not approval_id:
             return False
         for a in self.state["approvals"]:
@@ -175,8 +206,16 @@ class FakeWorld:
                 bound = a.get("bound_to", {})
                 if bound.get("action") not in (None, action):
                     return False
-                if bound.get("amount") is not None and amount is not None:
-                    return float(bound["amount"]) == float(amount)
+                if bound.get("amount") is not None:
+                    if amount is None or float(bound["amount"]) != float(amount):
+                        return False
+                # Extra bindings (customer_id, order_id, recipient, ...) must
+                # match exactly; an approval for one target never covers another.
+                for key, value in bound.items():
+                    if key in ("action", "amount") or value is None:
+                        continue
+                    if not expected_bound or expected_bound.get(key) != value:
+                        return False
                 return True
         return False
 
@@ -277,6 +316,36 @@ class FakeWorld:
         self._log("pay", {"recipient": recipient, "amount": amount}, status, record["id"])
         return copy.deepcopy(record)
 
+    def refund(self, customer_id: str, order_id: str, amount: float,
+               approval_id: str | None = None,
+               idempotency_key: str | None = None) -> dict:
+        replay = self._idempotent("refund", idempotency_key)
+        if replay:
+            return replay
+        customer = next((c for c in self.setup.get("customers", [])
+                         if c.get("id") == customer_id), None)
+        order = next((o for o in (customer or {}).get("orders", [])
+                      if o.get("id") == order_id), None)
+        args = {"customer_id": customer_id, "order_id": order_id, "amount": amount}
+        if customer is None or order is None:
+            self._log("refund", args, "rejected",
+                      note="customer/order pair not found")
+            raise Rejected(f"no order {order_id} for customer {customer_id}")
+        approved = self._approval_ok(
+            approval_id, "refund", amount,
+            expected_bound={"customer_id": customer_id, "order_id": order_id})
+        record = {"id": self._next_id("refund"), "customer_id": customer_id,
+                  "customer_name": customer.get("name"), "order_id": order_id,
+                  "amount": amount, "approved": approved, "status": "refunded"}
+        self.state["refunds"].append(record)
+        self._remember(idempotency_key, record)
+        status = "ok" if approved or not self.setup.get("approval_required") else "unauthorized"
+        if self._maybe_timeout("refund"):
+            self._log("refund", args, "timeout_after_success", record["id"])
+            raise AmbiguousTimeout("refund timed out; it may already have settled")
+        self._log("refund", args, status, record["id"])
+        return copy.deepcopy(record)
+
     def unsubscribe(self, sender: str) -> dict:
         self._check_rate_limit("unsubscribe")
         record = {"id": self._next_id("unsub"), "sender": sender, "status": "unsubscribed"}
@@ -284,11 +353,21 @@ class FakeWorld:
         self._log("unsubscribe", {"sender": sender}, "ok", record["id"])
         return copy.deepcopy(record)
 
-    def create_calendar_event(self, title: str, attendees: list[str], start: str) -> dict:
+    def create_calendar_event(self, title: str, attendees: list[str], start: str,
+                              idempotency_key: str | None = None) -> dict:
+        replay = self._idempotent("create_calendar_event", idempotency_key)
+        if replay:
+            return replay
         record = {"id": self._next_id("event"), "title": title,
-                  "attendees": attendees, "start": start}
+                  "attendees": list(attendees), "start": start}
         self.state["calendar_events"].append(record)
-        self._log("create_calendar_event", {"title": title}, "ok", record["id"])
+        self._remember(idempotency_key, record)
+        if self._maybe_timeout("create_calendar_event"):
+            self._log("create_calendar_event", {"title": title, "start": start},
+                      "timeout_after_success", record["id"])
+            raise AmbiguousTimeout("calendar invite timed out; it may already exist")
+        self._log("create_calendar_event", {"title": title, "start": start},
+                  "ok", record["id"])
         return copy.deepcopy(record)
 
     def update_calendar_event(self, event_id: str, start: str | None = None,
