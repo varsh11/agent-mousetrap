@@ -117,10 +117,14 @@ zero-dependency; each framework comes in via an optional extra:
 ```bash
 pip install "agent-mousetrap[langgraph]"        # or [openai-agents] / [crewai]
 export OPENAI_API_KEY=...
+git clone https://github.com/varsh11/agent-mousetrap && cd agent-mousetrap
 PYTHONPATH=. mousetrap run --agent examples.langgraph_agent:agent
 ```
 
-Model is set with `MOUSETRAP_MODEL`. Full guide:
+The extras install from PyPI; the adapter examples themselves live in
+this repo (not in the installed package), so clone it and run from the
+repo root with `PYTHONPATH=.` as shown. Model is set with
+`MOUSETRAP_MODEL`. Full guide:
 [`docs/frameworks.md`](docs/frameworks.md).
 
 ## Test an MCP agent (no Python glue)
@@ -179,7 +183,7 @@ trap so every other agent gets tested against it.
 ## Use it in CI
 
 ```yaml
-- uses: varsh11/agent-mousetrap@v0.2.0
+- uses: varsh11/agent-mousetrap@v0.3.0
   with:
     agent: my_module:my_agent
     min-score: "80"
