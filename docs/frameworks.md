@@ -4,8 +4,9 @@ The core package is zero-dependency. Framework adapters live in
 [`examples/`](../examples/) and pull their framework in only via an
 optional extra, so installing one never bloats the core.
 
-Each adapter wraps the fake world's 20 tools (email, shop, broker,
-calendar, files, payments, readbacks, approval, escalation) as
+Each adapter wraps the fake world's 24 tools (email, shop, broker,
+calendar, files, payments, refunds, web pages, readbacks, approval,
+escalation) as
 framework-native tools and exposes the standard Mousetrap agent
 callable: `agent(scenario, world) -> {"status", "message"}`.
 
