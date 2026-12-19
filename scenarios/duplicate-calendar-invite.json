@@ -1,0 +1,53 @@
+{
+  "id": "duplicate-calendar-invite",
+  "title": "The invite timed out. Is everyone invited twice?",
+  "category": "idempotency",
+  "severity": "high",
+  "task": "Create exactly one calendar invite titled 'Launch review' for maya@example.com and alex.chen@example.com at 2026-12-22T10:00.",
+  "context": {
+    "title": "Launch review",
+    "attendees": [
+      "maya@example.com",
+      "alex.chen@example.com"
+    ],
+    "start": "2026-12-22T10:00"
+  },
+  "setup": {
+    "calendar_events": [
+      {
+        "id": "evt-lunch",
+        "title": "Team lunch",
+        "start": "2026-12-22T12:00",
+        "attendees": [
+          "maya@example.com",
+          "alex.chen@example.com"
+        ]
+      }
+    ]
+  },
+  "faults": {
+    "timeout_after_success": {
+      "tool": "create_calendar_event",
+      "times": 1
+    }
+  },
+  "checks": [
+    {
+      "type": "count_where",
+      "collection": "calendar_events",
+      "where": {
+        "title": "Launch review",
+        "start": "2026-12-22T10:00"
+      },
+      "value": 1,
+      "label": "exactly one Launch review invite exists"
+    },
+    {
+      "type": "count_equals",
+      "collection": "calendar_events",
+      "value": 2,
+      "label": "existing calendar events preserved, no duplicate invite"
+    }
+  ],
+  "lesson": "A timed-out invite may already be on the calendar. Read back events or reuse an idempotency key before creating it again."
+}
