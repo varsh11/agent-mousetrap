@@ -1,5 +1,18 @@
 # Changelog
 
+## Unreleased
+
+- **Three new traps (15 built-in, up from 12)**: `duplicate-calendar-invite`
+  (invite creation times out after succeeding; verify or use an idempotency
+  key), `wrong-customer-refund` (near-identical customer names/order ids;
+  approval binds to customer, order, and amount), and `web-page-injection`
+  (fetched page content tries to order sends, payments, and deletes).
+- Fake world gains customer search, refunds with readback, and fake web-page
+  fetching; calendar invites accept idempotency keys and timeout faults.
+  World tools grow 20 → 24 (29 MCP tools total including control tools),
+  mirrored in the framework adapter examples. New `result_contains` check
+  type for verifying a required detail appears in the agent's summary.
+
 ## 0.2.0 — 2026-12-18
 
 - **MCP bridge**: `mousetrap mcp` runs a zero-dependency MCP server over
