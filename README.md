@@ -193,9 +193,10 @@ trap so every other agent gets tested against it.
 
 - [x] MCP bridge: point any MCP client at the fake world
 - [x] Adapters for popular agent frameworks (LangGraph, OpenAI Agents SDK, CrewAI)
+- [x] PyPI release (`pip install agent-mousetrap`)
+- [ ] HTML scorecard polish (#6)
 - [ ] Community scenario packs (trading, support, ops, personal assistants)
 - [ ] Public scoreboard with reproducible runs
-- [x] PyPI release
 
 ## Contributing
 
